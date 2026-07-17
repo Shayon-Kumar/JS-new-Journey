@@ -26,13 +26,16 @@
       ties: 0
     }
     localStorage.removeItem('score');
+    showingResult();
   ">Reset Score</button>
   <script>
+
     let score = JSON.parse(localStorage.getItem('score')) || {
       wins: 0,
       loses: 0,
       ties: 0
     }
+    showingResult();
 
     function playGame(playerMove) {
       let result = '';
@@ -72,14 +75,17 @@
         score.ties += 1;
       }
       localStorage.setItem('score', JSON.stringify(score));
+      showingResult();
+      document.querySelector('.js-result').innerHTML = `Result:${result}`;
+      document.querySelector('.js-moves').innerHTML = `You Pick: ${playerMove}, Computer Pick: ${computerMove}`;
 
-      alert(`You picked ${playerMove}. Computer picked ${computerMove}. Result: ${result}
-Win:${score.wins}. Lose:${score.loses}. Tie: ${score.ties}.`);
+      //       alert(`You picked ${playerMove}. Computer picked ${computerMove}. Result: ${result}
+      // Win:${score.wins}. Lose:${score.loses}. Tie: ${score.ties}.`);
 
     }
 
     function showingResult() {
-
+      let jsScoreButton = document.querySelector('.js-score').innerHTML = `Win:${score.wins}. Lose:${score.loses}. Tie: ${score.ties}.`;
     }
 
     function pickComputerMove() {
